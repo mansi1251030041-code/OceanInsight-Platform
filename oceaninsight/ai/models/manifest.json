@@ -1,0 +1,886 @@
+{
+  "task": "marine_microorganism_classification",
+  "model_name": "phyto11-resnet18",
+  "model_version": "1.0.0",
+  "weights_file": "phyto_classifier.onnx",
+  "weights_sha256": "e40d2ab6b3c849e96eeba20fcb6172b0815eac24ea492f1f1f8a555ee3e773ca",
+  "framework": "ONNX, exported from PyTorch 2.15.0+cu132 / timm 1.0.32",
+  "architecture": "resnet18",
+  "parameters": 11182155,
+  "classes": [
+    "Aphanizomenon_flosaquae",
+    "Cryptophyceae-Teleaulax",
+    "Dolichospermum-Anabaenopsis",
+    "Dolichospermum-Anabaenopsis-coiled",
+    "Eutreptiella_sp",
+    "Heterocapsa_triquetra",
+    "Oscillatoriales",
+    "Peridiniella_catenata_single",
+    "Skeletonema_marinoi",
+    "Snowella-Woronichinia",
+    "Thalassiosira_levanderi"
+  ],
+  "class_info": {
+    "Aphanizomenon_flosaquae": {
+      "group": "Cyanobacteria",
+      "color": "#ff8a3d",
+      "description": "Filamentous cyanobacterium; filaments often lie together in bundles."
+    },
+    "Cryptophyceae-Teleaulax": {
+      "group": "Other",
+      "color": "#4fc3f7",
+      "description": "Cryptophyte flagellates, including Teleaulax."
+    },
+    "Dolichospermum-Anabaenopsis": {
+      "group": "Cyanobacteria",
+      "color": "#ffb86b",
+      "description": "Filamentous cyanobacteria with bead-like cells, in straight or curved chains."
+    },
+    "Dolichospermum-Anabaenopsis-coiled": {
+      "group": "Cyanobacteria",
+      "color": "#e8590c",
+      "description": "The same group of cyanobacteria in coiled chains."
+    },
+    "Eutreptiella_sp": {
+      "group": "Other",
+      "color": "#38b2ac",
+      "description": "Euglenoid flagellate."
+    },
+    "Heterocapsa_triquetra": {
+      "group": "Dinoflagellate",
+      "color": "#b06bff",
+      "description": "Small armoured dinoflagellate."
+    },
+    "Oscillatoriales": {
+      "group": "Cyanobacteria",
+      "color": "#c9742f",
+      "description": "Thin unbranched filamentous cyanobacteria (an order, not one species)."
+    },
+    "Peridiniella_catenata_single": {
+      "group": "Dinoflagellate",
+      "color": "#7c5cff",
+      "description": "Armoured dinoflagellate, single cells, as the class name says (the species also forms chains)."
+    },
+    "Skeletonema_marinoi": {
+      "group": "Diatom",
+      "color": "#3ddc84",
+      "description": "Chain-forming centric diatom."
+    },
+    "Snowella-Woronichinia": {
+      "group": "Cyanobacteria",
+      "color": "#ff6b81",
+      "description": "Colonial cyanobacteria: small cells in a rounded colony."
+    },
+    "Thalassiosira_levanderi": {
+      "group": "Diatom",
+      "color": "#96e072",
+      "description": "Small centric diatom, single cells or short chains."
+    }
+  },
+  "preprocessing": {
+    "version": "roi-v1",
+    "input_size": 160,
+    "background_target": 186,
+    "invert_below": 110,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "field_crop_margin": {
+      "x": 22,
+      "y": 10,
+      "measured_on_training_images": 3000
+    },
+    "min_image_side": 18
+  },
+  "temperature": 0.5261,
+  "min_confidence": 0.9,
+  "dataset": {
+    "name": "Phytoplankton single-organism images supplied by the project group (Claude_Upload_Part1 and Claude_Upload_Part2), 11 classes",
+    "version": "group-upload-2026-12-11",
+    "source": "Two folders uploaded by the project group on 11 December 2026. The class names and the kind of image (greyscale single-organism images from an imaging flow cytometer) match the public dataset SYKE-plankton_IFCB_2022 of the Finnish Environment Institute (Baltic Sea, Imaging FlowCytobot). The group has not yet confirmed that this is the source.",
+    "licence": "Not confirmed. If the source is SYKE-plankton_IFCB_2022: its record lists Creative Commons Attribution (CC BY), which requires naming the authors.",
+    "citation": "If the source is confirmed: Kraft, K. et al. (2022), Frontiers in Marine Science 9:867695, https://doi.org/10.3389/fmars.2022.867695; dataset https://doi.org/10.23728/b2share.abf913e5a6ad47e6baa273ae0ed6617a",
+    "images": {
+      "total": 48194,
+      "train": 33738,
+      "validation": 7228,
+      "test": 7228
+    },
+    "images_per_class": {
+      "Aphanizomenon_flosaquae": 6989,
+      "Cryptophyceae-Teleaulax": 6830,
+      "Dolichospermum-Anabaenopsis": 12280,
+      "Dolichospermum-Anabaenopsis-coiled": 2504,
+      "Eutreptiella_sp": 1723,
+      "Heterocapsa_triquetra": 3276,
+      "Oscillatoriales": 4078,
+      "Peridiniella_catenata_single": 899,
+      "Skeletonema_marinoi": 4128,
+      "Snowella-Woronichinia": 2950,
+      "Thalassiosira_levanderi": 2537
+    },
+    "images_per_class_by_split": {
+      "Aphanizomenon_flosaquae": {
+        "train": 4893,
+        "validation": 1048,
+        "test": 1048
+      },
+      "Cryptophyceae-Teleaulax": {
+        "train": 4782,
+        "validation": 1024,
+        "test": 1024
+      },
+      "Dolichospermum-Anabaenopsis": {
+        "train": 8596,
+        "validation": 1842,
+        "test": 1842
+      },
+      "Dolichospermum-Anabaenopsis-coiled": {
+        "train": 1752,
+        "validation": 376,
+        "test": 376
+      },
+      "Eutreptiella_sp": {
+        "train": 1207,
+        "validation": 258,
+        "test": 258
+      },
+      "Heterocapsa_triquetra": {
+        "train": 2294,
+        "validation": 491,
+        "test": 491
+      },
+      "Oscillatoriales": {
+        "train": 2854,
+        "validation": 612,
+        "test": 612
+      },
+      "Peridiniella_catenata_single": {
+        "train": 629,
+        "validation": 135,
+        "test": 135
+      },
+      "Skeletonema_marinoi": {
+        "train": 2890,
+        "validation": 619,
+        "test": 619
+      },
+      "Snowella-Woronichinia": {
+        "train": 2066,
+        "validation": 442,
+        "test": 442
+      },
+      "Thalassiosira_levanderi": {
+        "train": 1775,
+        "validation": 381,
+        "test": 381
+      }
+    },
+    "split": {
+      "seed": 42,
+      "val_frac": 0.15,
+      "test_frac": 0.15,
+      "train": 33738,
+      "val": 7228,
+      "test": 7228,
+      "method": "stratified per class; order decided by sha256(seed + image content hash); duplicate groups stay together",
+      "split_unit": "single image (file names carry no sample, slide or date, so images of one water sample can be on both sides of the split)",
+      "leakage_self_check": "passed: no image content and no duplicate group appears in two splits"
+    },
+    "checks": {
+      "corrupted_files": 0,
+      "duplicate_copies_removed": 0,
+      "near_duplicate_pairs": 0,
+      "label_conflicts": 0
+    }
+  },
+  "metrics": {
+    "accuracy": 0.993913,
+    "balanced_accuracy": 0.994628,
+    "macro_precision": 0.99127,
+    "macro_recall": 0.994628,
+    "macro_f1": 0.992911,
+    "weighted_precision": 0.994025,
+    "weighted_recall": 0.993913,
+    "weighted_f1": 0.993943,
+    "test_images": 7228,
+    "test_errors": 44,
+    "split": "test",
+    "measured_at": "2026-12-11T21:11:07+00:00",
+    "inference_ms_per_image": 16.61,
+    "batch_ms_per_image": 18.62,
+    "runtime": "opencv-dnn",
+    "per_class": {
+      "Aphanizomenon_flosaquae": {
+        "precision": 0.99619,
+        "recall": 0.998092,
+        "f1": 0.99714,
+        "support": 1048
+      },
+      "Cryptophyceae-Teleaulax": {
+        "precision": 0.999021,
+        "recall": 0.996094,
+        "f1": 0.997555,
+        "support": 1024
+      },
+      "Dolichospermum-Anabaenopsis": {
+        "precision": 0.995071,
+        "recall": 0.986428,
+        "f1": 0.990731,
+        "support": 1842
+      },
+      "Dolichospermum-Anabaenopsis-coiled": {
+        "precision": 0.943734,
+        "recall": 0.981383,
+        "f1": 0.96219,
+        "support": 376
+      },
+      "Eutreptiella_sp": {
+        "precision": 0.984615,
+        "recall": 0.992248,
+        "f1": 0.988417,
+        "support": 258
+      },
+      "Heterocapsa_triquetra": {
+        "precision": 0.997963,
+        "recall": 0.997963,
+        "f1": 0.997963,
+        "support": 491
+      },
+      "Oscillatoriales": {
+        "precision": 1.0,
+        "recall": 0.998366,
+        "f1": 0.999182,
+        "support": 612
+      },
+      "Peridiniella_catenata_single": {
+        "precision": 0.992593,
+        "recall": 0.992593,
+        "f1": 0.992593,
+        "support": 135
+      },
+      "Skeletonema_marinoi": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 619
+      },
+      "Snowella-Woronichinia": {
+        "precision": 1.0,
+        "recall": 0.997738,
+        "f1": 0.998867,
+        "support": 442
+      },
+      "Thalassiosira_levanderi": {
+        "precision": 0.994778,
+        "recall": 1.0,
+        "f1": 0.997382,
+        "support": 381
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Aphanizomenon_flosaquae",
+        "Cryptophyceae-Teleaulax",
+        "Dolichospermum-Anabaenopsis",
+        "Dolichospermum-Anabaenopsis-coiled",
+        "Eutreptiella_sp",
+        "Heterocapsa_triquetra",
+        "Oscillatoriales",
+        "Peridiniella_catenata_single",
+        "Skeletonema_marinoi",
+        "Snowella-Woronichinia",
+        "Thalassiosira_levanderi"
+      ],
+      "rows_true_columns_predicted": [
+        [
+          1046,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1020,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1817,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          369,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          256,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          490,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          611,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          134,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          619,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          441,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          381
+        ]
+      ]
+    },
+    "largest_confusions": [
+      {
+        "true": "Dolichospermum-Anabaenopsis",
+        "predicted": "Dolichospermum-Anabaenopsis-coiled",
+        "images": 22,
+        "share_of_true_class": 0.01194
+      },
+      {
+        "true": "Dolichospermum-Anabaenopsis-coiled",
+        "predicted": "Dolichospermum-Anabaenopsis",
+        "images": 7,
+        "share_of_true_class": 0.01862
+      },
+      {
+        "true": "Cryptophyceae-Teleaulax",
+        "predicted": "Eutreptiella_sp",
+        "images": 4,
+        "share_of_true_class": 0.00391
+      },
+      {
+        "true": "Dolichospermum-Anabaenopsis",
+        "predicted": "Aphanizomenon_flosaquae",
+        "images": 3,
+        "share_of_true_class": 0.00163
+      },
+      {
+        "true": "Aphanizomenon_flosaquae",
+        "predicted": "Dolichospermum-Anabaenopsis",
+        "images": 2,
+        "share_of_true_class": 0.00191
+      },
+      {
+        "true": "Eutreptiella_sp",
+        "predicted": "Cryptophyceae-Teleaulax",
+        "images": 1,
+        "share_of_true_class": 0.00388
+      },
+      {
+        "true": "Eutreptiella_sp",
+        "predicted": "Thalassiosira_levanderi",
+        "images": 1,
+        "share_of_true_class": 0.00388
+      },
+      {
+        "true": "Heterocapsa_triquetra",
+        "predicted": "Thalassiosira_levanderi",
+        "images": 1,
+        "share_of_true_class": 0.00204
+      },
+      {
+        "true": "Oscillatoriales",
+        "predicted": "Aphanizomenon_flosaquae",
+        "images": 1,
+        "share_of_true_class": 0.00163
+      },
+      {
+        "true": "Peridiniella_catenata_single",
+        "predicted": "Heterocapsa_triquetra",
+        "images": 1,
+        "share_of_true_class": 0.00741
+      }
+    ],
+    "calibration": {
+      "temperature": 0.5261,
+      "fitted_on": "validation split",
+      "ece_raw_softmax": 0.09121,
+      "ece_with_temperature": 0.00182,
+      "nll_raw_softmax": 0.1128,
+      "nll_with_temperature": 0.02262
+    },
+    "confidence_thresholds": [
+      {
+        "threshold": 0.0,
+        "kept": 7228,
+        "kept_fraction": 1.0,
+        "shown_as_unknown": 0,
+        "accuracy_of_kept": 0.99391,
+        "errors_kept": 44,
+        "errors_turned_unknown": 0,
+        "correct_turned_unknown": 0
+      },
+      {
+        "threshold": 0.5,
+        "kept": 7228,
+        "kept_fraction": 1.0,
+        "shown_as_unknown": 0,
+        "accuracy_of_kept": 0.99391,
+        "errors_kept": 44,
+        "errors_turned_unknown": 0,
+        "correct_turned_unknown": 0
+      },
+      {
+        "threshold": 0.6,
+        "kept": 7217,
+        "kept_fraction": 0.99848,
+        "shown_as_unknown": 11,
+        "accuracy_of_kept": 0.99446,
+        "errors_kept": 40,
+        "errors_turned_unknown": 4,
+        "correct_turned_unknown": 7
+      },
+      {
+        "threshold": 0.7,
+        "kept": 7202,
+        "kept_fraction": 0.9964,
+        "shown_as_unknown": 26,
+        "accuracy_of_kept": 0.99528,
+        "errors_kept": 34,
+        "errors_turned_unknown": 10,
+        "correct_turned_unknown": 16
+      },
+      {
+        "threshold": 0.8,
+        "kept": 7189,
+        "kept_fraction": 0.9946,
+        "shown_as_unknown": 39,
+        "accuracy_of_kept": 0.99583,
+        "errors_kept": 30,
+        "errors_turned_unknown": 14,
+        "correct_turned_unknown": 25
+      },
+      {
+        "threshold": 0.9,
+        "kept": 7164,
+        "kept_fraction": 0.99115,
+        "shown_as_unknown": 64,
+        "accuracy_of_kept": 0.99665,
+        "errors_kept": 24,
+        "errors_turned_unknown": 20,
+        "correct_turned_unknown": 44
+      },
+      {
+        "threshold": 0.95,
+        "kept": 7135,
+        "kept_fraction": 0.98713,
+        "shown_as_unknown": 93,
+        "accuracy_of_kept": 0.9972,
+        "errors_kept": 20,
+        "errors_turned_unknown": 24,
+        "correct_turned_unknown": 69
+      },
+      {
+        "threshold": 0.99,
+        "kept": 7050,
+        "kept_fraction": 0.97537,
+        "shown_as_unknown": 178,
+        "accuracy_of_kept": 0.99887,
+        "errors_kept": 8,
+        "errors_turned_unknown": 36,
+        "correct_turned_unknown": 142
+      }
+    ],
+    "min_confidence": {
+      "value": 0.9,
+      "rule": "calibrated confidence below which the least certain 1% of the validation images fall, rounded down to a whole percent",
+      "fitted_on": "validation split",
+      "validation": {
+        "images": 7228,
+        "given_a_class": 7156,
+        "accuracy_of_those": 0.99707,
+        "wrong_labels_shown": 21,
+        "wrong_labels_withheld": 28,
+        "right_labels_withheld": 44
+      },
+      "test": {
+        "images": 7228,
+        "given_a_class": 7164,
+        "shown_as_unknown": 64,
+        "given_a_class_fraction": 0.99115,
+        "accuracy_of_those": 0.99665,
+        "wrong_labels_shown": 24,
+        "wrong_labels_withheld": 20,
+        "right_labels_withheld": 44
+      }
+    },
+    "baselines": {
+      "always_the_largest_class": 0.25484,
+      "random_forest_on_image_width_and_height_only": 0.66782
+    },
+    "domain_indicator_check": {
+      "what": "the app's domain-shift indicator applied to the test images, with the training images as reference",
+      "bands": {
+        "LOW": {
+          "images": 6557,
+          "errors": 43,
+          "accuracy": 0.99344
+        },
+        "MEDIUM": {
+          "images": 663,
+          "errors": 1,
+          "accuracy": 0.99849
+        },
+        "HIGH": {
+          "images": 8,
+          "errors": 0,
+          "accuracy": 1.0
+        }
+      },
+      "quality_grades": {
+        "ACCEPTABLE": {
+          "images": 7096,
+          "errors": 44,
+          "accuracy": 0.9938
+        },
+        "MARGINAL": {
+          "images": 91,
+          "errors": 0,
+          "accuracy": 1.0
+        },
+        "POOR": {
+          "images": 41,
+          "errors": 0,
+          "accuracy": 1.0
+        }
+      },
+      "flagged_share_per_class": {
+        "Aphanizomenon_flosaquae": 0.3139,
+        "Cryptophyceae-Teleaulax": 0.0,
+        "Dolichospermum-Anabaenopsis": 0.0071,
+        "Dolichospermum-Anabaenopsis-coiled": 0.0186,
+        "Eutreptiella_sp": 0.0233,
+        "Heterocapsa_triquetra": 0.055,
+        "Oscillatoriales": 0.2533,
+        "Peridiniella_catenata_single": 0.7185,
+        "Skeletonema_marinoi": 0.0194,
+        "Snowella-Woronichinia": 0.0158,
+        "Thalassiosira_levanderi": 0.0472
+      },
+      "largest_deviation_when_flagged": {
+        "resolution_log": 267,
+        "rms_contrast": 202,
+        "mean_intensity": 177,
+        "sharpness_log": 25
+      }
+    },
+    "app_reading_check": {
+      "what": "the app's detection stage on every test image, frame mode 'auto'",
+      "single_max_short_side": 320,
+      "read_whole_as_one_organism": 7228,
+      "read_whole_but_no_content_found": 0,
+      "searched_for_several_objects": 0,
+      "test_images": 7228
+    },
+    "stress_test": {
+      "what": "validation images altered by code, 80 per class (fewer if the class has fewer)",
+      "images": 880,
+      "split": "validation",
+      "rows": [
+        {
+          "change": "unchanged",
+          "accuracy": 0.99545,
+          "wrong": 4,
+          "answers_changed": 0
+        },
+        {
+          "change": "darker lamp (every pixel x 0.7)",
+          "accuracy": 0.9875,
+          "wrong": 11,
+          "answers_changed": 7
+        },
+        {
+          "change": "brighter lamp (every pixel x 1.25)",
+          "accuracy": 0.99205,
+          "wrong": 7,
+          "answers_changed": 3
+        },
+        {
+          "change": "out of focus (Gaussian blur, sigma 1.5 px)",
+          "accuracy": 0.975,
+          "wrong": 22,
+          "answers_changed": 18
+        },
+        {
+          "change": "sensor noise (sigma 8 grey levels)",
+          "accuracy": 0.98864,
+          "wrong": 10,
+          "answers_changed": 8
+        },
+        {
+          "change": "saved as JPEG, quality 50",
+          "accuracy": 0.99432,
+          "wrong": 5,
+          "answers_changed": 3
+        },
+        {
+          "change": "turned by 90 degrees",
+          "accuracy": 0.99659,
+          "wrong": 3,
+          "answers_changed": 1
+        },
+        {
+          "change": "half the resolution",
+          "accuracy": 0.99318,
+          "wrong": 6,
+          "answers_changed": 4
+        },
+        {
+          "change": "organism at three-quarter size in the picture (background added all round)",
+          "accuracy": 0.99432,
+          "wrong": 5,
+          "answers_changed": 3
+        },
+        {
+          "change": "organism at half size in the picture (background added all round)",
+          "accuracy": 0.89091,
+          "wrong": 96,
+          "answers_changed": 94
+        }
+      ]
+    },
+    "validation": {
+      "accuracy": 0.993221,
+      "macro_f1": 0.992372,
+      "images": 7228
+    },
+    "training": {
+      "accuracy_on_clean_training_sample": 0.99766,
+      "loss_on_clean_training_sample": 0.10262,
+      "validation_loss": 0.11405,
+      "epoch": 5
+    },
+    "field_mode_check": {
+      "what": "10 composites, each with one test-split organism of every class pasted on a plain background; not real microscope fields",
+      "organisms": 110,
+      "located_by_the_classical_detector": 104,
+      "one_box_with_the_right_class": 85,
+      "some_box_with_the_right_class": 98,
+      "boxes_drawn": 143,
+      "confidence_threshold": 0.9
+    },
+    "outside_the_classes_probe": {
+      "what": "objects found in 5 generated drawings (data/synthetic.py); none of them is plankton, so every class label is wrong",
+      "frames": 5,
+      "frames_flagged_high_by_the_domain_indicator": 5,
+      "domain_band_of_each_frame": [
+        "HIGH",
+        "HIGH",
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ],
+      "objects": 63,
+      "given_a_class_by_the_app": 32,
+      "threshold_applied_by_the_app": 0.9,
+      "given_a_class_at_threshold_0.5": 55,
+      "given_a_class_at_threshold_0.9": 32,
+      "median_confidence": 0.9009
+    }
+  },
+  "image_stats": {
+    "mean_intensity": {
+      "mean": 170.6515,
+      "std": 12.4407
+    },
+    "rms_contrast": {
+      "mean": 0.152,
+      "std": 0.0597
+    },
+    "sharpness_log": {
+      "mean": 5.2332,
+      "std": 0.1929
+    },
+    "hue_mean": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "saturation_mean": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "resolution_log": {
+      "mean": 5.1372,
+      "std": 0.5629
+    },
+    "noise_mad": {
+      "mean": 1.6562,
+      "std": 0.4805
+    },
+    "n_images": 4000,
+    "source": "random sample of the training split"
+  },
+  "training": {
+    "script": "ai/training/train_classifier.py",
+    "initialisation": "resnet18_a1_0-d63eafa0.pth",
+    "initialisation_sha256": "d63eafa07a6e32a39d328e364f8c9f89d671444ecc7f02aa0f7eb8882af3dd29",
+    "epochs_run": 5,
+    "best_epoch": 5,
+    "selected_by": "validation macro-F1",
+    "minutes": 83.6,
+    "settings": {
+      "img_size": 160,
+      "batch": 64,
+      "lr": 0.001,
+      "weight_decay": 0.02,
+      "label_smoothing": 0.1,
+      "drop_rate": 0.2,
+      "sampling": "sqrt",
+      "augment": 1.0,
+      "seed": 42
+    },
+    "environment": {
+      "python": "3.13.18",
+      "torch": "2.15.0+cu132",
+      "timm": "1.0.32",
+      "numpy": "2.5.3",
+      "device": "cpu",
+      "threads": 2,
+      "cpu": "x86_64",
+      "os": "Linux"
+    }
+  },
+  "export_check": {
+    "images": 400,
+    "runtime": "opencv-dnn, OpenCV 5.0.0",
+    "max_abs_logit_difference_vs_pytorch": 6e-06,
+    "same_prediction_as_pytorch": 400,
+    "max_abs_logit_difference_onnxruntime_vs_opencv": 8e-06,
+    "same_prediction_onnxruntime_vs_opencv": 400,
+    "this_runtime": "opencv-dnn, OpenCV 4.13.0",
+    "same_prediction_as_pytorch_in_this_runtime": 400
+  },
+  "limitations": [
+    "Measured on images from the same collection as the training images. The file names carry no sample or date, so the split is by image, not by water sample; accuracy on a new sample is expected to be lower.",
+    "The classifier knows only the classes listed. It cannot answer 'none of these': any other organism, debris or a bubble receives the most similar trained class, sometimes with high confidence.",
+    "All training images are greyscale single-organism images from one kind of instrument. Images from another microscope are a different domain and the figures do not apply to them.",
+    "The classifier also goes by how large the organism is in the picture. It expects an image framed like its training images (the organism fills the picture apart from a narrow border) at the same magnification. A looser crop or another magnification is read as a smaller organism and changes the answers.",
+    "A label is a visual classification, not a taxonomic determination. Bloom or toxicity statements need laboratory verification."
+  ],
+  "notes": "Trained and measured on 2 CPU cores without a GPU. One training run, one seed. The evaluation script read the test split twice for this network: the model's minimum confidence, which is fitted on the validation split only, was added to the script after the first run, and the script was run again to record what it does. The best-guess figures (accuracy, precision, recall, F1, confusion matrix) are identical in both runs.",
+  "registered_at": "2026-12-11T21:11:07+00:00",
+  "evaluated_on": {
+    "python": "3.13.18",
+    "os": "Linux",
+    "machine": "x86_64",
+    "cpu_cores": 2,
+    "opencv": "4.13.0",
+    "numpy": "2.5.5"
+  }
+}

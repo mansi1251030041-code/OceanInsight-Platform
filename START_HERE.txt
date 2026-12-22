@@ -1,0 +1,121 @@
+OceanInsight - final package for the project review
+====================================================
+
+WHAT IS IN THIS ZIP
+
+  oceaninsight\    The complete project with the trained model inside. This is the folder you run.
+  training_run\    The record of the training: PyTorch checkpoint, training log, the exact
+                   train / validation / test split and the evaluation files.
+                   The app does not need it. It is there to show how the model was made.
+  START_HERE.txt   This page.
+
+
+1. RUN IT  (Windows, VS Code terminal = PowerShell)
+
+  a. In VS Code choose File > Open Folder and open the folder named  oceaninsight .
+     It is the folder that contains setup.bat.
+     If the terminal says "setup.bat is not recognized", you are one folder too high.
+     Type   cd oceaninsight   and try again.
+  b. First time only, with internet:   .\setup.bat
+     It creates .venv and installs the packages. This takes a few minutes.
+  c. Every time:                       .\run.bat
+     The browser opens http://127.0.0.1:8000 . Press Ctrl+C in the terminal to stop.
+
+  Do steps a to c TODAY, on the laptop you will present with. After setup the app
+  needs no internet.
+  The project was built and tested on Linux. setup.bat and test.bat are unchanged from
+  version 1.2.0 and run.bat differs only in the version number, but nobody has run
+  this version on Windows yet. That is why you should try it before the review and
+  not during it.
+
+
+2. CHECK THAT IT WORKS  (one minute)
+
+  - The chip at the top right must read:   phyto11-resnet18 v1.0.0
+    If it reads "Classical engine", press F5 once. If it still does, the files in
+    oceaninsight\ai\models are missing: unzip again.
+  - Open Analyze and drop this file on the page:
+        oceaninsight\docs\examples\phyto\Skeletonema_marinoi.png
+    Expected: 1 object detected, Skeletonema_marinoi, 99%, group Diatom.
+  - Optional:   .\test.bat      Expected at the end:   165 passed, 2 xfailed
+
+
+3. WHAT TO SHOW  (about five minutes)
+
+  1. The chip at the top right. Click it: the model, its 11 classes, minimum confidence 90%.
+  2. Analyze: drop one image from  docs\examples\phyto . Show the class, the confidence
+     and the group. On the test machine one image took about a tenth of a second.
+  3. Analyze: press "Upload several" and choose all the example images (or drop them
+     together). They are analysed one after the other. A summary then lists every
+     sample; click a row to open it.
+  4. Settings > Engine: the measured accuracy, the table per class, and
+     "What these figures do not cover".
+  5. Review: confirm one label. Reports: generate the PDF for one sample.
+  6. The proof that the model was really trained:
+        oceaninsight\ai\models\evaluation\training_curves.png
+        oceaninsight\ai\models\evaluation\confusion_matrix.png
+        oceaninsight\ai\models\MODEL_CARD.md
+        training_run\training\training_log.txt
+
+  The example images come from the test split and were picked from the correctly
+  classified ones. They show that the app works. They are not the accuracy figure.
+
+
+4. NUMBERS YOU CAN QUOTE  (all measured; the app reads them from ai\models\manifest.json)
+
+  Data            48,194 single-organism images, 11 classes
+  Split           33,738 training / 7,228 validation / 7,228 test (70 / 15 / 15 in every class)
+  Model           ResNet-18, started from ImageNet weights (transfer learning)
+  Training        5 epochs, 83.6 minutes, on 2 CPU cores, no GPU
+
+  Test accuracy             99.39%   (44 of 7,228 test images wrong)
+  Balanced accuracy         99.46%
+  Precision (macro)         99.13%
+  Recall (macro)            99.46%
+  F1 (macro)                99.29%
+  Validation accuracy       99.32%
+  Weakest class             Dolichospermum-Anabaenopsis-coiled, F1 96.22%
+
+  The test images were not used for training or for choosing the model.
+  In the app a guess under 90% confidence is shown as "Unknown": 64 of the 7,228
+  test images. Of the labels the app does show, 99.67% are right.
+
+
+5. IF YOU ARE ASKED ABOUT LIMITS  (say them plainly; they are measured too)
+
+  - The test images come from the same collection as the training images, and the split
+    is by image, not by water sample. On a new sample expect a lower accuracy. How much
+    lower was not measured.
+  - The model knows 11 classes and nothing else. In drawings that contain no plankton,
+    32 of 63 objects were still given a class.
+  - It expects one organism, cropped closely. With the organism at half size in the
+    picture, accuracy on 880 validation images fell from 99.54% to 89.09%.
+  - A frame with several organisms depends on the old classical detector. On frames
+    built from test images, 85 of 110 organisms came back as one box with the right class.
+  - One training run, 5 epochs, on a CPU.
+  - A label is a visual classification, not a taxonomic identification.
+  - Say where the images come from. The class names match the public dataset
+    SYKE-plankton_IFCB_2022. If that is your source, credit its authors
+    (Kraft et al. 2022). The model card says "not confirmed" until you confirm it.
+
+  Your report, logbook, paper, FF-180 form, slides and appendices were written before
+  this model existed. They say there is no trained model and no accuracy figure.
+  Update them, or say in the review that the model was trained afterwards.
+
+
+6. IF SOMETHING GOES WRONG
+
+  "Python was not found"            Install Python 3.10 or newer from python.org, tick
+                                    "Add python.exe to PATH", open a new terminal,
+                                    run .\setup.bat again.
+  "Dependency installation failed"  The laptop was offline, or the download broke.
+                                    Connect to the internet and run .\setup.bat again.
+  The port is already in use        Another copy is still running. Close that terminal.
+                                    Or start on another port:
+                                    .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
+                                    and open http://127.0.0.1:8001
+  The page looks like an old one    Press Ctrl+F5.
+  An image is refused               The model takes images from 18 px to 12000 px per side:
+                                    jpg, png, tif, bmp or webp.
+
+  Everything else is in  oceaninsight\README.md  and  oceaninsight\docs\TRAINING.md .

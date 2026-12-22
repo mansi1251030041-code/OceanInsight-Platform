@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OceanInsight</title>
+  <meta name="theme-color" content="#060b10">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/img/favicon.svg?v=1.3.0">
+  <link rel="preload" href="/static/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/fonts.css?v=1.3.0">
+  <link rel="stylesheet" href="/static/css/base.css?v=1.3.0">
+  <link rel="stylesheet" href="/static/css/app.css?v=1.3.0">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- icon set: one stroke weight, drawn on a 24 px grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-scope" viewBox="0 0 24 24"><path d="M10 3l4 2-3 7-4-2z"/><path d="M7 21h10"/><path d="M12 21v-3"/><path d="M8 18a6 6 0 0 0 9-6.5"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M10 7V5h4v2"/><path d="M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 5h8l8 8-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="/"><img src="/static/assets/img/logo.svg?v=1.3.0" alt="" width="28" height="28"><span>Ocean<b>Insight</b></span></a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#/analyze" data-view="analyze">Analyze</a>
+    <a href="#/results" data-view="results">Results</a>
+    <a href="#/discover" data-view="discover">Discover</a>
+    <a href="#/review" data-view="review">Review<span class="pip" id="review-pip" hidden></span></a>
+    <a href="#/reports" data-view="reports">Reports</a>
+    <a href="#/settings" data-view="settings">Settings</a>
+  </nav>
+  <div class="topstatus">
+    <button class="status-chip" id="chip-model" type="button" aria-haspopup="dialog" title="Analysis engine"><span class="dot"></span><span id="chip-model-text">Connecting</span></button>
+    <span class="status-chip is-quiet" id="chip-db" title="Database"><span class="dot"></span><span id="chip-db-text">Database</span></span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════════════════════════════════════════════ ANALYZE ══════ -->
+<section class="view" id="view-analyze" data-view="analyze">
+
+  <!-- 1. add a sample -->
+  <div class="stage" id="stage-upload">
+    <div class="view-head">
+      <div><h1 class="display">Analyze a microscope image</h1>
+        <p class="muted">Upload a micrograph to find, count and question what is in it.</p></div>
+    </div>
+
+    <div class="upload-grid">
+      <div class="dropzone" id="dropzone">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-upload"/></svg>
+        <strong>Drop an image here</strong>
+        <span class="muted small">JPG, PNG, TIFF, BMP or WEBP, up to <span id="dz-max">25</span> MB</span>
+        <div class="dz-actions">
+          <button class="btn btn-primary" id="btn-upload" type="button">Upload image</button>
+          <button class="btn" id="btn-camera" type="button"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Use microscope</button>
+          <button class="btn btn-ghost" id="btn-multi" type="button"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg>Upload several</button>
+        </div>
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <input type="file" id="file-input-multi" accept="image/*" multiple hidden>
+      </div>
+
+      <form class="card meta-card" id="meta-form" autocomplete="off" novalidate>
+        <div class="panel-head"><h2>Sample details</h2><span class="muted small">Optional. Stored with the analysis.</span></div>
+        <div class="meta-form">
+          <div class="field"><label for="m-location">Location</label><input class="input" id="m-location" name="location" placeholder="Station B-12"></div>
+          <div class="field"><label for="m-collected">Collected</label><input class="input" type="datetime-local" id="m-collected" name="collected_at"></div>
+          <div class="field"><label for="m-type">Sample type</label><input class="input" id="m-type" name="sample_type" placeholder="Surface water"></div>
+          <div class="field"><label for="m-depth">Depth (m)</label><input class="input input-mono" type="number" id="m-depth" name="depth_m" min="0" max="12000" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="m-source">Instrument</label><input class="input" id="m-source" name="image_source" placeholder="Brightfield 40×"></div>
+          <div class="field"><label for="m-analyst">Analyst</label><input class="input" id="m-analyst" name="analyst"></div>
+          <div class="field span2" id="frame-mode-field" hidden><label for="m-frame">The image shows</label>
+            <select class="select" id="m-frame" name="frame_mode">
+              <option value="auto" selected>Decide from the image size</option>
+              <option value="single">One organism: classify the whole image</option>
+              <option value="field">Several organisms: find each one, then classify it</option>
+            </select>
+            <span class="hint">The classifier also goes by how large the organism is in the picture. Crop a single organism closely, as its training images are.</span></div>
+          <details class="disclose sub span2" id="sample-details">
+            <summary>Coordinates and water parameters</summary>
+            <div class="env-grid">
+              <div class="field"><label for="m-lat">Latitude</label><input class="input input-mono" type="number" id="m-lat" name="latitude" min="-90" max="90" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-lon">Longitude</label><input class="input input-mono" type="number" id="m-lon" name="longitude" min="-180" max="180" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-temp">Temperature (°C)</label><input class="input input-mono" type="number" id="m-temp" name="temperature_c" min="-5" max="60" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-ph">pH</label><input class="input input-mono" type="number" id="m-ph" name="ph" min="0" max="14" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-sal">Salinity (ppt)</label><input class="input input-mono" type="number" id="m-sal" name="salinity_ppt" min="0" max="300" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-do">Dissolved oxygen (mg/L)</label><input class="input input-mono" type="number" id="m-do" name="dissolved_oxygen_mgl" min="0" max="50" step="any" inputmode="decimal"></div>
+              <div class="field"><label for="m-turb">Turbidity (NTU)</label><input class="input input-mono" type="number" id="m-turb" name="turbidity_ntu" min="0" max="10000" step="any" inputmode="decimal"></div>
+            </div>
+          </details>
+          <div class="field span2"><label for="m-notes">Notes</label><textarea class="textarea" id="m-notes" name="notes" rows="2"></textarea></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="error-box" id="analysis-error" role="alert" hidden></div>
+
+    <!-- microscope, revealed on demand -->
+    <div class="camera-panel" id="camera-panel" hidden>
+      <div class="camera-head"><h2>Microscope</h2><button class="btn btn-sm btn-ghost" id="camera-close" type="button">Close</button></div>
+      <div class="scope-view" id="scope-view">
+        <div class="scope-empty" id="scope-empty">
+          <svg class="icon icon-lg" aria-hidden="true"><use href="#i-scope"/></svg>
+          <strong>No camera connected</strong>
+          <span class="small">A USB microscope appears as an ordinary camera. The picture stays on this machine.</span>
+        </div>
+        <video id="scope-stream" playsinline muted hidden></video>
+      </div>
+      <div class="camera-bar">
+        <select class="select" id="live-device" aria-label="Camera" hidden></select>
+        <button class="btn btn-primary" id="live-start" type="button">Start camera</button>
+        <button class="btn" id="live-capture" type="button" disabled>Capture and analyze</button>
+        <button class="btn btn-ghost" id="live-stop" type="button" disabled>Stop</button>
+      </div>
+      <div class="error-box" id="live-error" role="alert" hidden></div>
+    </div>
+
+    <section class="recents" id="recents" hidden>
+      <div class="strip-head"><h2>Recent samples</h2><a href="#/settings?tab=data">Browse all</a></div>
+      <div class="recent-grid" id="recent-grid"></div>
+    </section>
+  </div>
+
+  <!-- 2. working -->
+  <div class="stage" id="stage-processing" hidden>
+    <div class="processing-card">
+      <div class="processing-head"><span class="spinner"></span><h2 class="display" id="proc-title">Analyzing sample</h2></div>
+      <p class="muted small" id="proc-sub"></p>
+      <ul class="steps" id="proc-steps"></ul>
+      <div class="batch-line" id="batch-line" hidden>
+        <span class="batch-progress"><i id="batch-fill"></i></span>
+        <span class="num small" id="batch-text">0 / 0</span>
+        <button class="btn btn-sm btn-ghost" id="batch-cancel" type="button">Cancel remaining</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. what was found -->
+  <div class="stage" id="stage-result" hidden>
+    <div class="view-head">
+      <div><p class="done-line"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Analysis complete</p>
+        <h1 class="display sample-id" id="res-title">Sample</h1>
+        <p class="muted small" id="res-sub"></p></div>
+      <div class="view-actions">
+        <button class="btn btn-sm btn-ghost" id="res-new" type="button">Analyze another</button>
+        <button class="btn btn-sm" id="res-report" type="button">Generate report</button>
+        <a class="btn btn-sm btn-primary" href="#/results" id="res-details">Open full results</a>
+      </div>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ RESULTS ══════ -->
+<section class="view" id="view-results" data-view="results" hidden>
+  <div class="view-head">
+    <div><h1 class="display">Results</h1><p class="muted">One sample, with the evidence behind every number.</p></div>
+    <div class="view-actions">
+      <div class="picker">
+        <button class="btn btn-sm btn-icon" id="results-prev" type="button" aria-label="Newer sample"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <select class="select" id="results-picker" aria-label="Sample"></select>
+        <button class="btn btn-sm btn-icon" id="results-next" type="button" aria-label="Older sample"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <button class="btn btn-sm" id="results-report" type="button">Generate report</button>
+      <button class="btn btn-sm btn-ghost" id="open-browse" type="button">Browse all samples</button>
+    </div>
+  </div>
+  <div id="results-body"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ DISCOVER ═════ -->
+<section class="view" id="view-discover" data-view="discover" hidden>
+  <div class="view-head">
+    <div><h1 class="display">Discovery</h1><p class="muted">Every stored observation, placed by how similar it looks to the others.</p></div>
+    <div class="view-actions"><button class="btn btn-sm btn-ghost" id="open-analytics" type="button">Analytics</button></div>
+  </div>
+  <ul class="statline" id="disc-summary"></ul>
+  <div class="empty" id="disc-empty" hidden></div>
+  <div class="bench bench-map" id="disc-bench" hidden>
+    <div class="bench-main">
+      <figure class="mapcard">
+        <div class="specimen-bar">
+          <div class="map-legend" id="map-legend" aria-label="What the marks mean"></div>
+          <span class="spacer"></span>
+          <div class="zoomctl" role="group" aria-label="Zoom">
+            <button class="btn btn-sm btn-icon" type="button" data-mapzoom="out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output class="num" id="map-zoom">100%</output>
+            <button class="btn btn-sm btn-icon" type="button" data-mapzoom="in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="btn btn-sm btn-icon" type="button" data-mapzoom="fit" aria-label="Show every observation"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
+          </div>
+        </div>
+        <div class="disc-map-wrap">
+          <canvas id="app-map" aria-label="Observation map. Arrow keys step through the observations, plus and minus zoom, zero shows them all."></canvas>
+          <div class="map-tip" id="map-tip" hidden></div>
+        </div>
+        <figcaption class="specimen-cap muted small" id="map-meta"></figcaption>
+      </figure>
+    </div>
+    <aside class="bench-side">
+      <section class="panel" id="disc-selected"></section>
+      <section class="panel">
+        <div class="panel-head"><h2>Groups</h2><span class="muted small">Formed by visual similarity alone</span></div>
+        <div class="group-list" id="cluster-grid"></div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ REVIEW ═══════ -->
+<section class="view" id="view-review" data-view="review" hidden>
+  <div class="view-head">
+    <div><h1 class="display">Review</h1><p class="muted">Confirm, correct or reject what the system was unsure about.</p></div>
+    <div class="view-actions">
+      <select class="select" id="rl-filter" aria-label="Filter queue">
+        <option value="">Everything waiting</option><option value="high">Needs attention</option>
+        <option value="recurring">Recurring unknown</option><option value="novelty">Unusual pattern</option>
+        <option value="potential_ood">Very unusual</option><option value="low_confidence">Low confidence</option>
+        <option value="low_quality">Low image quality</option><option value="unresolved">No reference yet</option>
+      </select>
+      <button class="btn btn-sm btn-ghost" id="open-export" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export verified</button>
+    </div>
+  </div>
+  <div class="rl-layout">
+    <aside class="rl-queue"><div class="rl-queue-head"><span>Queue</span><span class="muted small" id="rl-count"></span></div><ul id="rl-list" class="rl-list"></ul></aside>
+    <div class="rl-stage" id="rl-stage"></div>
+  </div>
+  <details class="disclose wide"><summary>Verification history</summary>
+    <div class="table-wrap"><table class="data-table" id="rl-history"><thead><tr><th>When</th><th>Reviewer</th><th>Sample</th><th>System said</th><th>Decision</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ REPORTS ══════ -->
+<section class="view" id="view-reports" data-view="reports" hidden>
+  <div class="view-head">
+    <div><h1 class="display">Reports</h1><p class="muted">PDF reports generated from analyzed samples.</p></div>
+    <div class="view-actions"><select class="select" id="rp-sample" aria-label="Sample"></select><button class="btn btn-primary btn-sm" id="rp-generate" type="button">Generate report</button></div>
+  </div>
+  <div class="reports-grid">
+    <div class="table-wrap"><table class="data-table" id="rp-table"><thead><tr><th>Sample</th><th>Generated</th><th class="num">Size</th><th></th></tr></thead><tbody></tbody></table></div>
+    <aside class="report-viewer"><div class="rv-head"><span class="mono small" id="rv-title">No report selected</span><a class="btn btn-sm" id="rv-download" href="#" hidden download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</a></div>
+      <div class="rv-frame" id="rv-frame"><div class="empty"><strong>No report open</strong><span>Select a report from the list, or generate one for a sample.</span></div></div></aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ SETTINGS ═════ -->
+<section class="view" id="view-settings" data-view="settings" hidden>
+  <div class="view-head"><div><h1 class="display">Settings</h1><p class="muted">Analysis behaviour, the engine, stored data and the system.</p></div></div>
+  <div class="settings-tabs" role="tablist">
+    <button class="tab is-on" data-tab="general" role="tab" type="button">General</button>
+    <button class="tab" data-tab="analysis" role="tab" type="button">Analysis</button>
+    <button class="tab" data-tab="model" role="tab" type="button">Engine</button>
+    <button class="tab" data-tab="data" role="tab" type="button">Data</button>
+    <button class="tab" data-tab="system" role="tab" type="button">System</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" data-tab="general">
+    <form id="general-form" class="card form-card">
+      <div class="field"><label for="s-analyst">Your name</label><input class="input" id="s-analyst"><span class="hint">Recorded with every verification decision.</span></div>
+      <div class="pair">
+        <div class="field"><label for="s-loc">Default location</label><input class="input" id="s-loc"></div>
+        <div class="field"><label for="s-stype">Default sample type</label><input class="input" id="s-stype"></div>
+      </div>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Save changes</button><span class="small ok-note" id="g-saved" hidden>Changes saved</span></div>
+    </form>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" data-tab="analysis" hidden>
+    <form id="analysis-form" class="card form-card">
+      <div class="field"><label for="s-conf">Confidence threshold <output class="num" id="s-conf-out">0.50</output></label>
+        <input class="range" type="range" id="s-conf" min="5" max="99" step="1">
+        <span class="hint">Below this, an object is recorded as unidentified instead of being forced into a class.</span>
+        <span class="hint" id="s-conf-model-note" hidden></span></div>
+      <div class="field"><label for="s-sim">Recurrence match threshold <output class="num" id="s-sim-out">0.85</output></label>
+        <input class="range" type="range" id="s-sim" min="50" max="99" step="1">
+        <span class="hint">How alike two unidentified objects must look to count as the same recurring pattern.</span></div>
+      <div class="field"><label for="s-demo">Labels without a trained model</label>
+        <select class="select" id="s-demo"><option value="morphology">Suggest a class from shape</option><option value="unknown_only">Leave everything unidentified</option></select></div>
+      <details class="disclose sub"><summary>Advanced: knowledge boundary thresholds</summary>
+        <p class="muted small">These decide when an observation counts as known, uncertain or unusual. The defaults are engineering values and have not been calibrated on real samples.</p>
+        <div class="field"><label for="k-known">Verified-reference similarity <output class="num" id="k-known-out">0.80</output></label><input class="range" type="range" id="k-known" min="50" max="99" step="1"></div>
+        <div class="field"><label for="k-unc">Uncertain floor <output class="num" id="k-unc-out">0.66</output></label><input class="range" type="range" id="k-unc" min="30" max="98" step="1"></div>
+        <div class="field"><label for="k-unk">Recurrence similarity <output class="num" id="k-unk-out">0.80</output></label><input class="range" type="range" id="k-unk" min="50" max="99" step="1"></div>
+        <div class="field"><label for="k-dens">Neighbourhood density floor <output class="num" id="k-dens-out">0.55</output></label><input class="range" type="range" id="k-dens" min="10" max="95" step="1"></div>
+        <div class="pair">
+          <div class="field"><label for="k-margin">Prediction margin</label><input class="input input-mono" type="number" id="k-margin" min="0" max="0.9" step="0.01"></div>
+          <div class="field"><label for="k-ref">Minimum verified references</label><input class="input input-mono" type="number" id="k-ref" min="1" max="500"></div>
+        </div>
+        <div class="field"><label for="s-topk">Matches kept per unidentified object</label><input class="input input-mono" type="number" id="s-topk" min="1" max="25"></div>
+      </details>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Save changes</button><span class="small ok-note" id="a-saved" hidden>Changes saved. They apply to the next analysis.</span></div>
+    </form>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" data-tab="model" hidden><div id="model-panel"><div class="skeleton skeleton-block"></div></div></div>
+  <div class="tabpanel" role="tabpanel" data-tab="data" hidden>
+    <div class="card">
+      <div class="panel-head"><h2>Stored samples</h2><span class="muted small" id="db-total"></span></div>
+      <form class="filters" id="db-filters">
+        <div class="field"><label for="f-q">Search</label><input class="input" id="f-q" placeholder="Sample ID or location"></div>
+        <div class="field"><label for="f-organism">Organism</label><select class="select" id="f-organism"><option value="">All</option></select></div>
+        <div class="field"><label for="f-location">Location</label><select class="select" id="f-location"><option value="">All</option></select></div>
+        <div class="field"><label for="f-sort">Sort</label><select class="select" id="f-sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="most_unknown">Most unidentified</option><option value="most_total">Most objects</option></select></div>
+        <div class="filter-actions"><button class="btn btn-sm" type="submit">Apply filters</button><button class="btn btn-sm btn-ghost" type="reset">Clear</button></div>
+      </form>
+      <div class="table-wrap"><table class="data-table" id="db-table"><thead><tr><th>Sample</th><th>Analyzed</th><th>Location</th><th class="num">Objects</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="pager" id="db-pager" hidden><button class="btn btn-sm" id="db-prev" type="button">Previous</button><span class="num small" id="db-page"></span><button class="btn btn-sm" id="db-next" type="button">Next</button></div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" data-tab="system" hidden><div id="system-panel"><div class="skeleton skeleton-block"></div></div></div>
+</section>
+
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog class="modal" id="modal" aria-label="Details"><button class="modal-close btn btn-icon btn-ghost" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><div class="modal-body" id="modal-body"></div></dialog>
+<dialog class="modal modal-sm" id="confirm" aria-labelledby="confirm-title">
+  <div class="modal-body">
+    <h3 id="confirm-title"></h3>
+    <p class="muted" id="confirm-text"></p>
+    <div class="confirm-actions"><button class="btn" id="confirm-no" type="button">Cancel</button><button class="btn btn-danger" id="confirm-yes" type="button">Delete</button></div>
+  </div>
+</dialog>
+
+<script src="/static/vendor/chart.umd.js" defer></script>
+<script src="/static/js/api.js?v=1.3.0" defer></script>
+<script src="/static/js/charts.js?v=1.3.0" defer></script>
+<script src="/static/js/discovery-map.js?v=1.3.0" defer></script>
+<script src="/static/js/live.js?v=1.3.0" defer></script>
+<script src="/static/js/viewer.js?v=1.3.0" defer></script>
+<script src="/static/js/app.js?v=1.3.0" defer></script>
+</body>
+</html>

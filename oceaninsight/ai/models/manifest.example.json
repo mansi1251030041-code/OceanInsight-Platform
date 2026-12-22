@@ -1,0 +1,28 @@
+{
+  "_comment": "EXAMPLE ONLY - the numbers below are placeholders, not measurements of any real model. Never copy this file to manifest.json. Run ai/training/evaluate.py, which writes manifest.json from an actual validation run.",
+  "task": "marine_microorganism_detection",
+  "model_name": "marine-yolo",
+  "model_version": "0.0.0-example",
+  "weights_file": "marine_yolo.pt",
+  "framework": "ultralytics-yolo",
+  "classes": ["Diatom", "Copepod", "Dinoflagellate", "Cyanobacteria", "Other"],
+  "dataset": {
+    "name": "<your labelled marine microscopy dataset>",
+    "version": "<dataset version or DOI>",
+    "eval_yaml": "<path to the dataset YAML used for evaluation>"
+  },
+  "metrics": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "mAP50": null,
+    "mAP50_95": null,
+    "inference_ms_per_image": null,
+    "test_images": null,
+    "split": "val",
+    "measured_at": null,
+    "per_class": {}
+  },
+  "notes": "Replace every null with a measured value by running ai/training/evaluate.py.",
+  "registered_at": null
+}

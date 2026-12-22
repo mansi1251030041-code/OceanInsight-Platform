@@ -1,0 +1,81 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "lr_end": 0.00094063,
+      "train_loss_augmented": 0.81891,
+      "train_accuracy_augmented": 0.88295,
+      "train_loss": 0.11291,
+      "train_accuracy": 0.992647,
+      "val_loss": 0.13106,
+      "val_accuracy": 0.983813,
+      "val_macro_f1": 0.979466,
+      "val_balanced_accuracy": 0.984128,
+      "train_seconds": 911.5,
+      "epoch_seconds": 1011.7
+    },
+    {
+      "epoch": 2,
+      "lr_end": 0.00070441,
+      "train_loss_augmented": 0.58145,
+      "train_accuracy_augmented": 0.97543,
+      "train_loss": 0.11802,
+      "train_accuracy": 0.989639,
+      "val_loss": 0.12034,
+      "val_accuracy": 0.990177,
+      "val_macro_f1": 0.987604,
+      "val_balanced_accuracy": 0.987183,
+      "train_seconds": 947.9,
+      "epoch_seconds": 1039.5
+    },
+    {
+      "epoch": 3,
+      "lr_end": 0.00038409,
+      "train_loss_augmented": 0.55936,
+      "train_accuracy_augmented": 0.98441,
+      "train_loss": 0.10908,
+      "train_accuracy": 0.994652,
+      "val_loss": 0.11404,
+      "val_accuracy": 0.991146,
+      "val_macro_f1": 0.989657,
+      "val_balanced_accuracy": 0.990893,
+      "train_seconds": 981.2,
+      "epoch_seconds": 1071.8
+    },
+    {
+      "epoch": 4,
+      "lr_end": 0.00011476,
+      "train_loss_augmented": 0.54728,
+      "train_accuracy_augmented": 0.98868,
+      "train_loss": 0.10345,
+      "train_accuracy": 0.998329,
+      "val_loss": 0.11615,
+      "val_accuracy": 0.992667,
+      "val_macro_f1": 0.9914,
+      "val_balanced_accuracy": 0.992731,
+      "train_seconds": 862.6,
+      "epoch_seconds": 956.1
+    },
+    {
+      "epoch": 5,
+      "lr_end": 1e-05,
+      "train_loss_augmented": 0.53875,
+      "train_accuracy_augmented": 0.99238,
+      "train_loss": 0.10262,
+      "train_accuracy": 0.99766,
+      "val_loss": 0.11405,
+      "val_accuracy": 0.993221,
+      "val_macro_f1": 0.992372,
+      "val_balanced_accuracy": 0.993591,
+      "train_seconds": 851.8,
+      "epoch_seconds": 936.2
+    }
+  ],
+  "best": {
+    "macro_f1": 0.992372,
+    "accuracy": 0.993221,
+    "loss": 0.11405,
+    "epoch": 5
+  },
+  "selection": "highest validation macro-F1"
+}

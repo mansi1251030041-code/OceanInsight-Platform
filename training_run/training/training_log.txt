@@ -1,0 +1,71 @@
+11 classes | training 33,738 | validation 7,228 | clean training sample 2,992
+  building cache train_192px_33738_7bbca5d0dc6e9825.npy (33,738 images at 192px) ...
+  building cache val_160px_7228_99160508138744f1.npy (7,228 images at 160px) ...
+  building cache traineval_160px_2992_12bca8a6fe70315c.npy (2,992 images at 160px) ...
+resnet18: 11.18 M parameters | 120 tensors from resnet18_a1_0-d63eafa0.pth | 528 steps per epoch | 2 threads on cpu
+  epoch 1/5 step 50/528  loss 2.1746  acc 0.3159  40 img/s  lr 3.79e-04  elapsed 1.3 min
+  epoch 1/5 step 100/528  loss 1.6144  acc 0.5644  39 img/s  lr 7.58e-04  elapsed 2.7 min
+  epoch 1/5 step 150/528  loss 1.3075  acc 0.6897  39 img/s  lr 1.00e-03  elapsed 4.1 min
+  epoch 1/5 step 200/528  loss 1.1513  acc 0.7516  38 img/s  lr 9.98e-04  elapsed 5.6 min
+  epoch 1/5 step 250/528  loss 1.0480  acc 0.7923  38 img/s  lr 9.95e-04  elapsed 7.0 min
+  epoch 1/5 step 300/528  loss 0.9782  acc 0.8200  38 img/s  lr 9.89e-04  elapsed 8.5 min
+  epoch 1/5 step 350/528  loss 0.9271  acc 0.8401  37 img/s  lr 9.82e-04  elapsed 10.0 min
+  epoch 1/5 step 400/528  loss 0.8899  acc 0.8546  37 img/s  lr 9.73e-04  elapsed 11.5 min
+  epoch 1/5 step 450/528  loss 0.8581  acc 0.8675  37 img/s  lr 9.61e-04  elapsed 13.0 min
+  epoch 1/5 step 500/528  loss 0.8320  acc 0.8777  37 img/s  lr 9.49e-04  elapsed 14.4 min
+  epoch 1/5 step 528/528  loss 0.8189  acc 0.8830  37 img/s  lr 9.41e-04  elapsed 15.2 min
+epoch 1: train(aug) loss 0.8189 acc 0.8830 | train(clean) loss 0.1129 acc 0.9926 | val loss 0.1311 acc 0.9838 macro-F1 0.9795  <- best so far | 16.9 min
+  epoch 2/5 step 50/528  loss 0.5931  acc 0.9728  33 img/s  lr 9.25e-04  elapsed 1.6 min
+  epoch 2/5 step 100/528  loss 0.5907  acc 0.9716  35 img/s  lr 9.08e-04  elapsed 3.0 min
+  epoch 2/5 step 150/528  loss 0.5875  acc 0.9732  37 img/s  lr 8.89e-04  elapsed 4.4 min
+  epoch 2/5 step 200/528  loss 0.5869  acc 0.9732  35 img/s  lr 8.69e-04  elapsed 6.0 min
+  epoch 2/5 step 250/528  loss 0.5869  acc 0.9732  35 img/s  lr 8.47e-04  elapsed 7.6 min
+  epoch 2/5 step 300/528  loss 0.5848  acc 0.9740  35 img/s  lr 8.24e-04  elapsed 9.0 min
+  epoch 2/5 step 350/528  loss 0.5856  acc 0.9735  35 img/s  lr 8.00e-04  elapsed 10.5 min
+  epoch 2/5 step 400/528  loss 0.5844  acc 0.9739  36 img/s  lr 7.74e-04  elapsed 12.0 min
+  epoch 2/5 step 450/528  loss 0.5831  acc 0.9746  36 img/s  lr 7.48e-04  elapsed 13.3 min
+  epoch 2/5 step 500/528  loss 0.5822  acc 0.9750  35 img/s  lr 7.20e-04  elapsed 15.1 min
+  epoch 2/5 step 528/528  loss 0.5815  acc 0.9754  36 img/s  lr 7.04e-04  elapsed 15.8 min
+epoch 2: train(aug) loss 0.5815 acc 0.9754 | train(clean) loss 0.1180 acc 0.9896 | val loss 0.1203 acc 0.9902 macro-F1 0.9876  <- best so far | 17.3 min
+  epoch 3/5 step 50/528  loss 0.5719  acc 0.9803  41 img/s  lr 6.76e-04  elapsed 1.3 min
+  epoch 3/5 step 100/528  loss 0.5675  acc 0.9823  40 img/s  lr 6.46e-04  elapsed 2.6 min
+  epoch 3/5 step 150/528  loss 0.5681  acc 0.9822  37 img/s  lr 6.16e-04  elapsed 4.3 min
+  epoch 3/5 step 200/528  loss 0.5658  acc 0.9824  35 img/s  lr 5.86e-04  elapsed 6.1 min
+  epoch 3/5 step 250/528  loss 0.5636  acc 0.9832  34 img/s  lr 5.55e-04  elapsed 7.7 min
+  epoch 3/5 step 300/528  loss 0.5629  acc 0.9830  35 img/s  lr 5.24e-04  elapsed 9.2 min
+  epoch 3/5 step 350/528  loss 0.5626  acc 0.9831  34 img/s  lr 4.93e-04  elapsed 10.9 min
+  epoch 3/5 step 400/528  loss 0.5608  acc 0.9839  33 img/s  lr 4.62e-04  elapsed 12.9 min
+  epoch 3/5 step 450/528  loss 0.5603  acc 0.9840  34 img/s  lr 4.31e-04  elapsed 14.2 min
+  epoch 3/5 step 500/528  loss 0.5598  acc 0.9842  34 img/s  lr 4.01e-04  elapsed 15.6 min
+  epoch 3/5 step 528/528  loss 0.5594  acc 0.9844  34 img/s  lr 3.84e-04  elapsed 16.4 min
+epoch 3: train(aug) loss 0.5594 acc 0.9844 | train(clean) loss 0.1091 acc 0.9947 | val loss 0.1140 acc 0.9911 macro-F1 0.9897  <- best so far | 17.9 min
+  epoch 4/5 step 50/528  loss 0.5570  acc 0.9838  39 img/s  lr 3.54e-04  elapsed 1.4 min
+  epoch 4/5 step 100/528  loss 0.5530  acc 0.9858  38 img/s  lr 3.25e-04  elapsed 2.8 min
+  epoch 4/5 step 150/528  loss 0.5527  acc 0.9864  39 img/s  lr 2.97e-04  elapsed 4.1 min
+  epoch 4/5 step 200/528  loss 0.5536  acc 0.9859  39 img/s  lr 2.69e-04  elapsed 5.5 min
+  epoch 4/5 step 250/528  loss 0.5530  acc 0.9863  39 img/s  lr 2.42e-04  elapsed 6.8 min
+  epoch 4/5 step 300/528  loss 0.5513  acc 0.9872  39 img/s  lr 2.16e-04  elapsed 8.2 min
+  epoch 4/5 step 350/528  loss 0.5504  acc 0.9873  39 img/s  lr 1.92e-04  elapsed 9.5 min
+  epoch 4/5 step 400/528  loss 0.5489  acc 0.9880  39 img/s  lr 1.68e-04  elapsed 10.9 min
+  epoch 4/5 step 450/528  loss 0.5477  acc 0.9886  39 img/s  lr 1.46e-04  elapsed 12.3 min
+  epoch 4/5 step 500/528  loss 0.5472  acc 0.9888  39 img/s  lr 1.26e-04  elapsed 13.6 min
+  epoch 4/5 step 528/528  loss 0.5473  acc 0.9887  39 img/s  lr 1.15e-04  elapsed 14.4 min
+epoch 4: train(aug) loss 0.5473 acc 0.9887 | train(clean) loss 0.1035 acc 0.9983 | val loss 0.1162 acc 0.9927 macro-F1 0.9914  <- best so far | 15.9 min
+  epoch 5/5 step 50/528  loss 0.5417  acc 0.9912  36 img/s  lr 9.65e-05  elapsed 1.5 min
+  epoch 5/5 step 100/528  loss 0.5414  acc 0.9920  37 img/s  lr 7.98e-05  elapsed 2.9 min
+  epoch 5/5 step 150/528  loss 0.5405  acc 0.9923  38 img/s  lr 6.47e-05  elapsed 4.3 min
+  epoch 5/5 step 200/528  loss 0.5394  acc 0.9928  38 img/s  lr 5.14e-05  elapsed 5.6 min
+  epoch 5/5 step 250/528  loss 0.5400  acc 0.9921  39 img/s  lr 3.99e-05  elapsed 6.9 min
+  epoch 5/5 step 300/528  loss 0.5395  acc 0.9923  39 img/s  lr 3.02e-05  elapsed 8.2 min
+  epoch 5/5 step 350/528  loss 0.5388  acc 0.9927  39 img/s  lr 2.24e-05  elapsed 9.5 min
+  epoch 5/5 step 400/528  loss 0.5388  acc 0.9925  39 img/s  lr 1.64e-05  elapsed 10.8 min
+  epoch 5/5 step 450/528  loss 0.5386  acc 0.9925  40 img/s  lr 1.24e-05  elapsed 12.1 min
+  epoch 5/5 step 500/528  loss 0.5386  acc 0.9924  40 img/s  lr 1.03e-05  elapsed 13.5 min
+  epoch 5/5 step 528/528  loss 0.5388  acc 0.9924  40 img/s  lr 1.00e-05  elapsed 14.2 min
+epoch 5: train(aug) loss 0.5387 acc 0.9924 | train(clean) loss 0.1026 acc 0.9977 | val loss 0.1140 acc 0.9932 macro-F1 0.9924  <- best so far | 15.6 min
+
+Best epoch 5: validation macro-F1 0.9924, accuracy 0.9932
+Checkpoint: runs/phyto/train_resnet18/best.pt
+The platform does not use this model yet. Measure it on the test split and register it:
+  python ai/training/evaluate_classifier.py --dataset runs/phyto/dataset --run runs/phyto/train_resnet18 --model-version 1.0.0 --register
+FINAL_TRAIN_DONE

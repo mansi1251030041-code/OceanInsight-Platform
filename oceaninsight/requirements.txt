@@ -1,0 +1,16 @@
+# OceanInsight — core runtime (Windows 10/11, macOS, Linux)
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-multipart==0.0.20
+SQLAlchemy==2.0.54
+PyMySQL==1.2.3
+cryptography>=42.0            # required by PyMySQL for caching_sha2_password
+opencv-python-headless==4.13.0.90
+Pillow==12.1.1
+numpy>=1.26,<3
+reportlab==4.4.10
+python-dotenv==1.1.1
+httpx==0.28.1
+pytest==9.1.1

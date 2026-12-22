@@ -1,0 +1,46 @@
+# --- python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- secrets & local config ---------------------------------------------
+.env
+data/settings.json
+
+# --- generated data ------------------------------------------------------
+database/*.db
+database/*.db-wal
+database/*.db-shm
+uploads/originals/
+uploads/analyzed/
+uploads/crops/
+reports/*.pdf
+data/samples/
+
+# --- training by-products -------------------------------------------------
+# The registered classifier (ai/models/phyto_classifier.onnx, 45 MB, with its
+# manifest.json, MODEL_CARD.md and evaluation/) IS part of the project, so that a
+# clone can use it. PyTorch checkpoints, training runs and downloaded starting
+# weights are not.
+ai/models/*.pt
+ai/models/*.pth
+runs/
+pretrained/
+
+# --- editors / OS --------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- test / coverage output ------------------------------------------------
+.coverage
+htmlcov/
+ui_out/

@@ -1,0 +1,21 @@
+# Optional. Only needed to TRAIN a model, or to run a YOLO detector.
+#
+# Running the app with the trained CLASSIFIER that ships in ai/models needs none of
+# this: OpenCV, which requirements.txt already installs, executes the network.
+#
+# Install the correct torch build for your machine first if you have a GPU
+# (https://pytorch.org/get-started/locally/); the plain command below gives a CPU
+# build on Windows and macOS.
+#   pip install -r requirements-ai.txt
+
+# --- image classifier (ai/training/prepare_dataset.py, train_classifier.py, evaluate_classifier.py)
+torch>=2.2
+torchvision>=0.17
+timm>=1.0            # network definitions (ResNet, MobileNet, ...)
+onnx>=1.15           # export of the trained network
+matplotlib>=3.8      # training curves, confusion matrix
+scikit-learn>=1.4    # only for the "image size only" baseline in the evaluation
+
+# --- object detector (ai/training/train.py, evaluate.py)
+ultralytics>=8.3.0
+PyYAML>=6.0

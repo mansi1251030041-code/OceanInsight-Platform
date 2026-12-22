@@ -1,0 +1,9 @@
+{
+ "model": "handcrafted hc-v1 features (435 values) + logistic regression",
+ "train_images": 5500,
+ "val_images": 2135,
+ "val_accuracy": 0.942857,
+ "val_macro_f1": 0.942256,
+ "feature_seconds": 16.6,
+ "fit_seconds": 0.9
+}

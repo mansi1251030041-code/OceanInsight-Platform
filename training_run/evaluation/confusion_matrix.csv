@@ -1,0 +1,12 @@
+true \ predicted,Aphanizomenon_flosaquae,Cryptophyceae-Teleaulax,Dolichospermum-Anabaenopsis,Dolichospermum-Anabaenopsis-coiled,Eutreptiella_sp,Heterocapsa_triquetra,Oscillatoriales,Peridiniella_catenata_single,Skeletonema_marinoi,Snowella-Woronichinia,Thalassiosira_levanderi
+Aphanizomenon_flosaquae,1046,0,2,0,0,0,0,0,0,0,0
+Cryptophyceae-Teleaulax,0,1020,0,0,4,0,0,0,0,0,0
+Dolichospermum-Anabaenopsis,3,0,1817,22,0,0,0,0,0,0,0
+Dolichospermum-Anabaenopsis-coiled,0,0,7,369,0,0,0,0,0,0,0
+Eutreptiella_sp,0,1,0,0,256,0,0,0,0,0,1
+Heterocapsa_triquetra,0,0,0,0,0,490,0,0,0,0,1
+Oscillatoriales,1,0,0,0,0,0,611,0,0,0,0
+Peridiniella_catenata_single,0,0,0,0,0,1,0,134,0,0,0
+Skeletonema_marinoi,0,0,0,0,0,0,0,0,619,0,0
+Snowella-Woronichinia,0,0,0,0,0,0,0,1,0,441,0
+Thalassiosira_levanderi,0,0,0,0,0,0,0,0,0,0,381

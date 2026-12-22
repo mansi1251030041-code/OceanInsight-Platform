@@ -1,0 +1,60 @@
+{
+  "_readme": [
+    "Sample assessment rules. Environmental conclusions are ONLY produced when a rule is enabled,",
+    "its required environmental parameters are present for the sample, and its condition matches.",
+    "All rules ship DISABLED because their thresholds have not been validated by a marine biologist",
+    "for your sampling site. Edit thresholds, set 'enabled': true, and record who validated them.",
+    "Condition language: simple comparisons on the variables listed under 'variables' in docs/ASSESSMENT.md."
+  ],
+  "version": "0.1-unvalidated",
+  "observation_rules": [
+    {
+      "id": "unknown_fraction_high",
+      "enabled": true,
+      "kind": "observation",
+      "condition": "unknown_fraction >= 0.25 and total >= 4",
+      "text": "A high proportion of detections could not be identified. Manual review by a marine biologist is recommended.",
+      "severity": "warning"
+    },
+    {
+      "id": "cyanobacteria_present",
+      "enabled": true,
+      "kind": "observation",
+      "condition": "count_cyanobacteria >= 1",
+      "text": "Filamentous/cyanobacteria-like morphotypes were labelled in this sample. Laboratory verification is required before any bloom or toxicity statement.",
+      "severity": "warning"
+    },
+    {
+      "id": "low_mean_confidence",
+      "enabled": true,
+      "kind": "observation",
+      "condition": "mean_confidence is not None and mean_confidence < 0.55 and total >= 1",
+      "text": "Mean classification confidence is low; counts should be treated as provisional.",
+      "severity": "info"
+    }
+  ],
+  "environmental_rules": [
+    {
+      "id": "example_warm_low_oxygen",
+      "enabled": false,
+      "kind": "environmental",
+      "requires": ["temperature_c", "dissolved_oxygen_mgl"],
+      "condition": "temperature_c >= 28 and dissolved_oxygen_mgl < 4",
+      "text": "Warm, low-oxygen conditions recorded with this sample. Interpret organism proportions in that context.",
+      "severity": "warning",
+      "validated_by": null,
+      "validated_on": null
+    },
+    {
+      "id": "example_salinity_out_of_range",
+      "enabled": false,
+      "kind": "environmental",
+      "requires": ["salinity_ppt"],
+      "condition": "salinity_ppt < 30 or salinity_ppt > 40",
+      "text": "Salinity outside the typical open-ocean range; organism composition may reflect estuarine or hypersaline influence.",
+      "severity": "info",
+      "validated_by": null,
+      "validated_on": null
+    }
+  ]
+}

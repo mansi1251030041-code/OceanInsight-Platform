@@ -1,0 +1,58 @@
+{
+  "_comment": "Platform group, display colour and a one-line description for each class of the phytoplankton dataset. 'group' must be one of the platform classes: Diatom, Copepod, Dinoflagellate, Cyanobacteria, Other. Class names are the folder names of the dataset and are kept unchanged.",
+  "Aphanizomenon_flosaquae": {
+    "group": "Cyanobacteria",
+    "color": "#ff8a3d",
+    "description": "Filamentous cyanobacterium; filaments often lie together in bundles."
+  },
+  "Dolichospermum-Anabaenopsis": {
+    "group": "Cyanobacteria",
+    "color": "#ffb86b",
+    "description": "Filamentous cyanobacteria with bead-like cells, in straight or curved chains."
+  },
+  "Dolichospermum-Anabaenopsis-coiled": {
+    "group": "Cyanobacteria",
+    "color": "#e8590c",
+    "description": "The same group of cyanobacteria in coiled chains."
+  },
+  "Oscillatoriales": {
+    "group": "Cyanobacteria",
+    "color": "#c9742f",
+    "description": "Thin unbranched filamentous cyanobacteria (an order, not one species)."
+  },
+  "Snowella-Woronichinia": {
+    "group": "Cyanobacteria",
+    "color": "#ff6b81",
+    "description": "Colonial cyanobacteria: small cells in a rounded colony."
+  },
+  "Skeletonema_marinoi": {
+    "group": "Diatom",
+    "color": "#3ddc84",
+    "description": "Chain-forming centric diatom."
+  },
+  "Thalassiosira_levanderi": {
+    "group": "Diatom",
+    "color": "#96e072",
+    "description": "Small centric diatom, single cells or short chains."
+  },
+  "Heterocapsa_triquetra": {
+    "group": "Dinoflagellate",
+    "color": "#b06bff",
+    "description": "Small armoured dinoflagellate."
+  },
+  "Peridiniella_catenata_single": {
+    "group": "Dinoflagellate",
+    "color": "#7c5cff",
+    "description": "Armoured dinoflagellate, single cells, as the class name says (the species also forms chains)."
+  },
+  "Cryptophyceae-Teleaulax": {
+    "group": "Other",
+    "color": "#4fc3f7",
+    "description": "Cryptophyte flagellates, including Teleaulax."
+  },
+  "Eutreptiella_sp": {
+    "group": "Other",
+    "color": "#38b2ac",
+    "description": "Euglenoid flagellate."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "script": "ai/training/train_classifier.py",
+  "started_at": "2026-12-11T19:24:33+00:00",
+  "args": {
+    "dataset": "runs/phyto/dataset",
+    "parts": null,
+    "out": "runs/phyto/train_resnet18",
+    "arch": "resnet18",
+    "pretrained": "pretrained/resnet18_a1_0-d63eafa0.pth",
+    "img_size": 160,
+    "cache_size": null,
+    "cache_dir": null,
+    "epochs": 5,
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.02,
+    "label_smoothing": 0.1,
+    "drop_rate": 0.2,
+    "sampling": "sqrt",
+    "augment": 1.0,
+    "warmup": 0.05,
+    "patience": 4,
+    "train_per_class": null,
+    "val_per_class": null,
+    "train_eval_size": 3000,
+    "seed": 42,
+    "threads": 0,
+    "device": "cpu",
+    "resume": true
+  },
+  "classes": [
+    "Aphanizomenon_flosaquae",
+    "Cryptophyceae-Teleaulax",
+    "Dolichospermum-Anabaenopsis",
+    "Dolichospermum-Anabaenopsis-coiled",
+    "Eutreptiella_sp",
+    "Heterocapsa_triquetra",
+    "Oscillatoriales",
+    "Peridiniella_catenata_single",
+    "Skeletonema_marinoi",
+    "Snowella-Woronichinia",
+    "Thalassiosira_levanderi"
+  ],
+  "preprocessing": {
+    "version": "roi-v1",
+    "input_size": 160,
+    "background_target": 186,
+    "invert_below": 110,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "field_crop_margin": null
+  },
+  "cache_size": 192,
+  "train_images": 33738,
+  "val_images": 7228,
+  "train_class_counts": {
+    "Aphanizomenon_flosaquae": 4893,
+    "Cryptophyceae-Teleaulax": 4782,
+    "Dolichospermum-Anabaenopsis": 8596,
+    "Dolichospermum-Anabaenopsis-coiled": 1752,
+    "Eutreptiella_sp": 1207,
+    "Heterocapsa_triquetra": 2294,
+    "Oscillatoriales": 2854,
+    "Peridiniella_catenata_single": 629,
+    "Skeletonema_marinoi": 2890,
+    "Snowella-Woronichinia": 2066,
+    "Thalassiosira_levanderi": 1775
+  },
+  "initialisation": {
+    "arch": "resnet18",
+    "pretrained_file": "resnet18_a1_0-d63eafa0.pth",
+    "pretrained_sha256": "d63eafa07a6e32a39d328e364f8c9f89d671444ecc7f02aa0f7eb8882af3dd29",
+    "tensors_loaded": 120,
+    "tensors_new": 2,
+    "new_tensors": [
+      "fc.weight",
+      "fc.bias"
+    ]
+  },
+  "parameters": 11182155,
+  "optimizer": "AdamW",
+  "schedule": "linear warm-up over 132 steps, then cosine decay to 1% of the peak learning rate",
+  "steps_per_epoch": 528,
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "timm": "1.0.32",
+    "numpy": "2.5.3",
+    "device": "cpu",
+    "threads": 2,
+    "cpu": "x86_64",
+    "os": "Linux"
+  },
+  "finished_at": "2026-12-11T20:48:11+00:00",
+  "epochs_run": 5,
+  "best": {
+    "macro_f1": 0.992372,
+    "accuracy": 0.993221,
+    "loss": 0.11405,
+    "epoch": 5
+  },
+  "total_training_minutes": 83.6
+}

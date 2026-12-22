@@ -1,0 +1,66 @@
+{
+  "purpose": "Choose the architecture on validation results, at equal budget: the same 500 training images per class (5,500), the same validation sample (2,135 images), 3 epochs, 160 px, identical settings.",
+  "decision": "ResNet-18 with ImageNet weights: highest validation macro-F1 at the same number of epochs. The test split was not used for this choice.",
+  "runs": [
+    {
+      "run": "resnet18_pretrained",
+      "arch": "resnet18",
+      "initialisation": "resnet18_a1_0-d63eafa0.pth",
+      "parameters": 11182155,
+      "epochs": 3,
+      "val_accuracy": 0.987822,
+      "val_macro_f1": 0.987425,
+      "val_accuracy_per_epoch": [
+        0.957845,
+        0.980796,
+        0.987822
+      ],
+      "train_seconds_per_epoch_uncontended": 132.4
+    },
+    {
+      "run": "mobilenetv3_large_pretrained",
+      "arch": "mobilenetv3_large_100",
+      "initialisation": "mobilenetv3_large_100_ra-f55367f5.pth",
+      "parameters": 4216123,
+      "epochs": 3,
+      "val_accuracy": 0.976112,
+      "val_macro_f1": 0.976211,
+      "val_accuracy_per_epoch": [
+        0.943326,
+        0.974239,
+        0.976112
+      ],
+      "train_seconds_per_epoch_uncontended": 95.4
+    },
+    {
+      "run": "resnet18_scratch",
+      "arch": "resnet18",
+      "initialisation": "random weights",
+      "parameters": 11182155,
+      "epochs": 3,
+      "val_accuracy": 0.864637,
+      "val_macro_f1": 0.863712,
+      "val_accuracy_per_epoch": [
+        0.593911,
+        0.824824,
+        0.864637
+      ],
+      "train_seconds_per_epoch_uncontended": 164.0
+    }
+  ],
+  "baselines": [
+    {
+      "run": "handcrafted features (OceanInsight hc-v1, 435 values) + logistic regression",
+      "val_accuracy": 0.942857,
+      "val_macro_f1": 0.942256
+    }
+  ],
+  "note": "Epoch times are the fastest epoch of each run; some epochs ran while other jobs used the same two CPU cores. While the evaluation script was being tried out, the pilot ResNet-18 checkpoint was scored on the test split once (98.19%). That number was not used to choose the architecture, any setting or any checkpoint.",
+  "test_split_use_before_the_final_evaluation": [
+    "The pilot ResNet-18 checkpoint was scored on the whole test split while the evaluation script was being tried out (98.19%, 131 of 7,228 wrong). It was run twice, with OpenCV 5.0.0 and OpenCV 4.13.0, with identical results.",
+    "Eleven test images (the first of each class in file order) were uploaded to the app with the pilot network to check the upload path and the interface; all eleven were given the class of their folder.",
+    "One composite frame built from eleven test images was used to try the 'several organisms' path with the pilot network (6 of 11 organisms came back as one box with the right class).",
+    "None of these results was used to choose the architecture, a training setting, the border used for cut-outs (measured on training images, compared on validation composites) or the checkpoint. The checkpoint of the final run is chosen by validation macro-F1.",
+    "Everything else tried with the pilot network (export, stress test, domain-shift counts, reading check) used validation images."
+  ]
+}

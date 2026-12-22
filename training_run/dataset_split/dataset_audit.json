@@ -1,0 +1,325 @@
+{
+  "script": "ai/training/prepare_dataset.py v1.0",
+  "created_at": "2026-12-11T18:33:24+00:00",
+  "parts": [
+    "Claude_Upload_Part1",
+    "Claude_Upload_Part2"
+  ],
+  "files_found": 48194,
+  "classes": [
+    "Aphanizomenon_flosaquae",
+    "Cryptophyceae-Teleaulax",
+    "Dolichospermum-Anabaenopsis",
+    "Dolichospermum-Anabaenopsis-coiled",
+    "Eutreptiella_sp",
+    "Heterocapsa_triquetra",
+    "Oscillatoriales",
+    "Peridiniella_catenata_single",
+    "Skeletonema_marinoi",
+    "Snowella-Woronichinia",
+    "Thalassiosira_levanderi"
+  ],
+  "class_count": 11,
+  "classes_present_in_more_than_one_part": {},
+  "formats": {
+    "PNG": 48194
+  },
+  "extensions": {
+    ".png": 48194
+  },
+  "pixel_modes": {
+    "L": 48194
+  },
+  "grayscale_content": {
+    "gray": 48194,
+    "colour": 0
+  },
+  "dimensions": {
+    "width": {
+      "min": 64.0,
+      "p05": 88.0,
+      "p25": 104.0,
+      "median": 152.0,
+      "mean": 205.45,
+      "p75": 232.0,
+      "p95": 528.0,
+      "max": 1359.0
+    },
+    "height": {
+      "min": 18.0,
+      "p05": 34.0,
+      "p25": 50.0,
+      "median": 58.0,
+      "mean": 71.66,
+      "p75": 82.0,
+      "p95": 146.0,
+      "max": 466.0
+    },
+    "longest_side": {
+      "min": 64.0,
+      "p05": 88.0,
+      "p25": 104.0,
+      "median": 152.0,
+      "mean": 205.62,
+      "p75": 233.5,
+      "p95": 528.0,
+      "max": 1359.0
+    },
+    "shortest_side": {
+      "min": 18.0,
+      "p05": 34.0,
+      "p25": 50.0,
+      "median": 58.0,
+      "mean": 71.49,
+      "p75": 82.0,
+      "p95": 146.0,
+      "max": 466.0
+    },
+    "aspect_ratio_long_over_short": {
+      "min": 1.0080645161290323,
+      "p05": 1.236670881151527,
+      "p25": 1.6551724137931034,
+      "median": 2.08,
+      "mean": 3.37,
+      "p75": 4.64,
+      "p95": 8.8,
+      "max": 24.476190476190474
+    },
+    "distinct_sizes": 2205,
+    "shortest_side_below": {
+      "16": 0,
+      "32": 1717,
+      "64": 26630,
+      "128": 43337
+    }
+  },
+  "file_size_bytes": {
+    "min": 1147.0,
+    "p05": 2188.65,
+    "p25": 3236.0,
+    "median": 5683.0,
+    "mean": 8401.96,
+    "p75": 10647.0,
+    "p95": 23283.149999999987,
+    "max": 174074.0
+  },
+  "intensity": {
+    "mean_of_means": 170.84,
+    "background_level": {
+      "min": 144.0,
+      "p05": 160.0,
+      "p25": 173.0,
+      "median": 186.0,
+      "mean": 182.08,
+      "p75": 191.0,
+      "p95": 197.0,
+      "max": 204.0
+    }
+  },
+  "corrupted_files": [],
+  "duplicates": {
+    "files_with_identical_bytes_to_an_earlier_file": 0,
+    "files_with_identical_pixels_but_different_bytes": 0,
+    "near_duplicate_pairs": 0,
+    "near_duplicate_definition": "same pixel dimensions and mean absolute difference <= 2.0 grey levels",
+    "near_duplicate_examples": [],
+    "groups_with_conflicting_labels": 0,
+    "duplicate_copies_removed": 0,
+    "files_excluded_for_conflicting_labels": 0
+  },
+  "usable_images": 48194,
+  "imbalance": {
+    "largest_class": "Dolichospermum-Anabaenopsis",
+    "smallest_class": "Peridiniella_catenata_single",
+    "ratio_largest_to_smallest": 13.66
+  },
+  "split": {
+    "seed": 42,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "train": 33738,
+    "val": 7228,
+    "test": 7228,
+    "method": "stratified per class; order decided by sha256(seed + image content hash); duplicate groups stay together",
+    "split_unit": "single image (file names carry no sample, slide or date, so images of one water sample can be on both sides of the split)",
+    "leakage_self_check": "passed: no image content and no duplicate group appears in two splits"
+  },
+  "per_class": {
+    "Aphanizomenon_flosaquae": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 6989,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 6989,
+      "train": 4893,
+      "val": 1048,
+      "test": 1048,
+      "median_width": 424.0,
+      "median_height": 58.0,
+      "median_longest_side": 424.0,
+      "mean_intensity": 168.3
+    },
+    "Cryptophyceae-Teleaulax": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 6830,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 6830,
+      "train": 4782,
+      "val": 1024,
+      "test": 1024,
+      "median_width": 96.0,
+      "median_height": 50.0,
+      "median_longest_side": 96.0,
+      "mean_intensity": 170.21
+    },
+    "Dolichospermum-Anabaenopsis": {
+      "part": [
+        "Claude_Upload_Part1"
+      ],
+      "files": 12280,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 12280,
+      "train": 8596,
+      "val": 1842,
+      "test": 1842,
+      "median_width": 176.0,
+      "median_height": 90.0,
+      "median_longest_side": 176.0,
+      "mean_intensity": 173.18
+    },
+    "Dolichospermum-Anabaenopsis-coiled": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 2504,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 2504,
+      "train": 1752,
+      "val": 376,
+      "test": 376,
+      "median_width": 176.0,
+      "median_height": 138.0,
+      "median_longest_side": 176.0,
+      "mean_intensity": 167.97
+    },
+    "Eutreptiella_sp": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 1723,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 1723,
+      "train": 1207,
+      "val": 258,
+      "test": 258,
+      "median_width": 96.0,
+      "median_height": 58.0,
+      "median_longest_side": 96.0,
+      "mean_intensity": 165.68
+    },
+    "Heterocapsa_triquetra": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 3276,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 3276,
+      "train": 2294,
+      "val": 491,
+      "test": 491,
+      "median_width": 104.0,
+      "median_height": 66.0,
+      "median_longest_side": 104.0,
+      "mean_intensity": 166.22
+    },
+    "Oscillatoriales": {
+      "part": [
+        "Claude_Upload_Part1"
+      ],
+      "files": 4078,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 4078,
+      "train": 2854,
+      "val": 612,
+      "test": 612,
+      "median_width": 168.0,
+      "median_height": 34.0,
+      "median_longest_side": 168.0,
+      "mean_intensity": 187.0
+    },
+    "Peridiniella_catenata_single": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 899,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 899,
+      "train": 629,
+      "val": 135,
+      "test": 135,
+      "median_width": 144.0,
+      "median_height": 106.0,
+      "median_longest_side": 144.0,
+      "mean_intensity": 152.34
+    },
+    "Skeletonema_marinoi": {
+      "part": [
+        "Claude_Upload_Part1"
+      ],
+      "files": 4128,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 4128,
+      "train": 2890,
+      "val": 619,
+      "test": 619,
+      "median_width": 264.0,
+      "median_height": 50.0,
+      "median_longest_side": 264.0,
+      "mean_intensity": 169.25
+    },
+    "Snowella-Woronichinia": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 2950,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 2950,
+      "train": 2066,
+      "val": 442,
+      "test": 442,
+      "median_width": 120.0,
+      "median_height": 74.0,
+      "median_longest_side": 120.0,
+      "mean_intensity": 169.97
+    },
+    "Thalassiosira_levanderi": {
+      "part": [
+        "Claude_Upload_Part2"
+      ],
+      "files": 2537,
+      "corrupted": 0,
+      "excluded_duplicates_or_conflicts": 0,
+      "usable": 2537,
+      "train": 1775,
+      "val": 381,
+      "test": 381,
+      "median_width": 104.0,
+      "median_height": 66.0,
+      "median_longest_side": 104.0,
+      "mean_intensity": 164.6
+    }
+  }
+}
