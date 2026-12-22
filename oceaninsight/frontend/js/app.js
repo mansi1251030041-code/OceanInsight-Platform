@@ -176,6 +176,14 @@
       $("#chip-db").className = `status-chip is-quiet ${s.database.ok ? "ok" : "bad"}`;
       $("#chip-db-text").textContent = s.database.engine === "sqlite" ? "SQLite" : "MySQL";
       $("#dz-max").textContent = s.limits.max_upload_mb;
+      if (s.app.environment === "production-vercel-demo" && !$("#deployment-notice")) {
+        const note = document.createElement("p");
+        note.id = "deployment-notice";
+        note.className = "card muted small";
+        note.setAttribute("role", "status");
+        note.textContent = "Public demo: use non-sensitive sample images only. Uploads, history and settings are shared, temporary and may reset.";
+        $("#main").prepend(note);
+      }
       applySettings(s.settings);
       const sel = $("#f-organism");
       if (sel && !sel.dataset.filled) {
@@ -317,6 +325,14 @@
       const f = friendly(err);
       uploadError(f.title, f.text);
       throw err;
+    }
+    if (started.status === "completed" && started.result) {
+      showResult(started.result, { animate: true });
+      return started.result;
+    }
+    if (started.status === "failed") {
+      uploadError("The analysis could not be completed", started.error_message || "");
+      return null;
     }
     return poll(started.sample_id);
   }

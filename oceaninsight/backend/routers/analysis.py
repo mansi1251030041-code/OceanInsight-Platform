@@ -7,6 +7,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
+
+from backend.config import get_settings
 
 from backend.database import get_db
 from backend.models import Sample
@@ -100,10 +103,23 @@ async def upload_and_analyse(
         "turbidity_ntu": _num(turbidity_ntu, 0, 10000, "turbidity_ntu"), "depth_m": _num(depth_m, 0, 12000, "depth_m"),
     }
     sample = analysis_service.create_sample(db, upload, meta)
-    background.add_task(analysis_service.run_analysis, sample.id)
-    return {"sample_id": sample.sample_id, "status": sample.status, "stages": stage_log_of(sample),
-            "progress_url": f"/api/analysis/{sample.sample_id}/progress",
-            "result_url": f"/api/samples/{sample.sample_id}"}
+    if get_settings().environment == "production-vercel-demo":
+        # Complete work during this invocation. A serverless instance may stop
+        # after sending its response, so don't depend on background processing.
+        sample_pk = sample.id
+        db.rollback()  # release any read transaction before the worker writes
+        await run_in_threadpool(analysis_service.run_analysis, sample_pk)
+        db.refresh(sample)
+    else:
+        background.add_task(analysis_service.run_analysis, sample.id)
+    payload = {"sample_id": sample.sample_id, "status": sample.status, "stages": stage_log_of(sample),
+               "progress_url": f"/api/analysis/{sample.sample_id}/progress",
+               "result_url": f"/api/samples/{sample.sample_id}"}
+    if sample.status == "completed":
+        payload["result"] = sample_detail(db, sample)
+    elif sample.status == "failed":
+        payload["error_message"] = sample.error_message
+    return payload
 
 
 @router.get("/{sample_id}/progress")
